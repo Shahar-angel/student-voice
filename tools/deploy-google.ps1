@@ -249,6 +249,9 @@ if (-not $SkipLiveCheck -and ($toPush | Where-Object { $_.name -eq 'main' })) {
 }
 Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 if ($problems.Count) { Write-Output ('הפריסה בוצעה אך האימות מצא בעיה: ' + ($problems -join '; ')); exit 1 }
+# the links page follows the config: after waking the app it shows the new links and drops the wake-up card
+$links = Join-Path $Root 'tools\build-links.ps1'
+if (Test-Path -LiteralPath $links) { $null = & powershell -NoProfile -ExecutionPolicy Bypass -File $links 2>&1 }
 $names = ($toPush | ForEach-Object { "$($_.title) (גרסה $($state[$_.name].version))" }) -join ', '
 Write-Output "נפרס ל-Google ואומת: $names. תיאור: $desc"
 exit 0

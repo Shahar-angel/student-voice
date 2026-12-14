@@ -9,7 +9,7 @@
  *   SHEET_ID, FOLDER_ID   נוצרים אוטומטית ב-setup
  *
  * מיילים שאיש הנהלת קורס שולח (מיילים לסטודנטים, הזמנות, עדכון על מענה) יוצאים מה-Gmail שלו, דרך
- * "שולח המיילים האישי": פרויקט Apps Script נפרד (apps-script-sender/) שרץ בשמו. ראו SENDER_URL ו-doPost.
+ * "שולח המיילים האישי": פרויקט Apps Script נפרד (apps-script-sender/) שרץ בשמו. ראו senderUrl_ ו-doPost.
  */
 
 const PROPS = PropertiesService.getScriptProperties();
@@ -1740,7 +1740,8 @@ function sendDeskMail(token, courseId, spec) {
 // From then on the sender asks here every few minutes for the emails waiting for that person and sends them from
 // their Gmail. It never gets anything addressed to be sent by someone else.
 
-const SENDER_URL = 'https://script.google.com/macros/s/AKfycby25sJmfqzK8f8L7NuJTcMUrzX7WbQDGBqlefz0TJp6RNdW5AMsNHXIHrlu1XSMDDoi/exec';
+// the sender's /exec address, set in Project Settings > Script properties (SENDER_URL); not in Git because the repository is public
+function senderUrl_() { return prop_('SENDER_URL'); }
 const SENDER_STALE_MIN = 30;  // a sender not heard from in this long counts as stopped (it checks every 10 minutes)
 const SENDER_BATCH = 100;     // emails handed to a sender at once
 const SENDER_LEASE_SEC = 600; // while a batch is out, the same emails are not handed out again
@@ -1755,14 +1756,14 @@ function senderLive_(s) { return !!s && s.lastSeenAt > new Date(Date.now() - SEN
  */
 function sendsOwnMail_(email) {
   if (sender_(email)) return true;
-  if (SENDER_URL && !isOwner_(email)) throw new Error('כדי לשלוח מיילים לסטודנטים, חברו קודם את המייל שלכם בלשונית "מיילים לסטודנטים". המיילים יוצאים מהחשבון שלכם ונספרים במכסה שלכם.');
+  if (senderUrl_() && !isOwner_(email)) throw new Error('כדי לשלוח מיילים לסטודנטים, חברו קודם את המייל שלכם בלשונית "מיילים לסטודנטים". המיילים יוצאים מהחשבון שלכם ונספרים במכסה שלכם.');
   return false;
 }
 
 function senderOut_(email) {
   const s = sender_(email);
   return {
-    available: !!SENDER_URL, connected: !!s, live: senderLive_(s), owner: isOwner_(email),
+    available: !!senderUrl_(), connected: !!s, live: senderLive_(s), owner: isOwner_(email),
     lastSeenAt: s ? s.lastSeenAt : '', quotaLeft: s && s.quotaLeft !== '' ? Number(s.quotaLeft) : null,
     waiting: all_('Outbox', function (r) { return norm_(r.sender) === email; }).length,
   };
@@ -1787,7 +1788,7 @@ function testPersonalSender() {
   if (!sender_(owner)) {
     const ticket = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
     CacheService.getScriptCache().put('stk:' + sha_(ticket), owner, 600);
-    Logger.log('כרטיס חיבור (תקף 10 דקות): ' + ticket + '\nבפרויקט השולח: Project Settings → Script properties → TEST_TICKET = הכרטיס, ואז להריץ connectFromEditor.\nאו לפתוח: ' + SENDER_URL + '?ticket=' + ticket);
+    Logger.log('כרטיס חיבור (תקף 10 דקות): ' + ticket + '\nבפרויקט השולח: Project Settings → Script properties → TEST_TICKET = הכרטיס, ואז להריץ connectFromEditor.\nאו לפתוח: ' + senderUrl_() + '?ticket=' + ticket);
     return;
   }
   withLock_(function () { queueMails_(owner, '', '', [owner], 'בדיקת שולח המיילים האישי', '<p>המייל הזה נשלח מהחשבון שלך דרך שולח המיילים האישי של קול הסטודנטים. החיבור עובד.</p>', 'קול הסטודנטים'); });
@@ -1798,10 +1799,10 @@ function testPersonalSender() {
 function senderLink(token) {
   const email = auth_(token);
   if (!isAdmin_(email) && !staffCourseIds_(email).length) throw new Error('שליחה מהמייל האישי זמינה להנהלת הקורסים.');
-  if (!SENDER_URL) throw new Error('שולח המיילים האישי עוד לא הותקן.');
+  if (!senderUrl_()) throw new Error('שולח המיילים האישי עוד לא הותקן.');
   const ticket = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
   CacheService.getScriptCache().put('stk:' + sha_(ticket), email, 600);
-  return { url: SENDER_URL + '?ticket=' + ticket };
+  return { url: senderUrl_() + '?ticket=' + ticket };
 }
 
 /** Stops sending from the person's Gmail. Emails still waiting for their sender are cancelled (see dropSender_). */

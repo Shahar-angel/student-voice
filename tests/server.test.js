@@ -1220,7 +1220,7 @@
     var link = C('senderLink', w.staff).url;
     assert.ok(link.indexOf('https://script.google.com/macros/s/') === 0 && /\?ticket=[0-9a-f]{64}$/.test(link), link);
     var mine = MOCK.makeSender(STAFF);
-    assert.equal(mine.app.MAIN_URL.indexOf('https://script.google.com/macros/s/'), 0);
+    assert.equal(mine.app.MAIN_URL, MOCK.url, 'MAIN_URL comes from the Script property');
     var page = mine.open(link);
     assert.includes(page, '✓ מחובר'); assert.includes(page, STAFF);
     assert.equal(mine.triggers.length, 1); assert.equal(mine.triggers[0].fn, 'tick'); assert.equal(mine.triggers[0].every, 10);
@@ -1575,6 +1575,16 @@
     m = MOCK.outbox[MOCK.outbox.length - 1];
     assert.includes(m.subject, 'לוח הזמנים והסילבוס'); assert.includes(m.htmlBody, '01.11.2026'); assert.includes(m.htmlBody, '18:00–20:00');
     assert.includes(m.htmlBody, 'הסילבוס (PDF)'); assert.includes(m.htmlBody, '?course=' + w.course.id);
+  });
+
+  test('אבטחה', 'כתובות חיות לא בקוד: בלי SENDER_URL חיבור המייל כבוי בבטחה, ובלי MAIN_URL השולח עוצר בהודעה ברורה', function () {
+    var w = world();
+    delete MOCK.props.SENDER_URL;
+    var info = C('mailInfo', w.staff, w.course.id);
+    assert.equal(info.sender.available, false);
+    assert.throws(function () { C('senderLink', w.staff); }, /עוד לא הותקן/);
+    var page = MOCK.makeSender(STAFF, {}).open('https://x/exec?ticket=' + 'a'.repeat(64));
+    assert.includes(page, 'חסרה הגדרת MAIN_URL');
   });
 
   test('אבטחה', 'לשוניות הסטודנטים: רק משתתפי הקורס, ורק מהקורס עצמו', function () {

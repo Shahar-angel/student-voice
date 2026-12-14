@@ -15,3 +15,8 @@ config/private-strings.local.txt
 # Local secrets, never in Git (the Claude key lives only in the Apps Script property ANTHROPIC_API_KEY)
 .env
 .env.*
+
+# Live addresses and ids: the repository is public. Copy config/deployment.example.json to config/deployment.json and fill it in
+config/deployment.json
+# Built from config/deployment.json by tools/build-links.ps1, so it holds the live addresses too
+קישורים.html

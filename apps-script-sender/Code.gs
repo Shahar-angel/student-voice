@@ -8,7 +8,8 @@
  * גם כשהדפדפן סגור. אין כאן מפתחות ואין שירות חיצוני: רק שני פרויקטים של Google שמדברים ביניהם.
  */
 
-const MAIN_URL = 'https://script.google.com/macros/s/AKfycbwNMlLD7f-VUwJ7ZcpXeCd6kjFZYGZUcAl59g17II3ANrEixq7mhImXVDpPDSBoSTHZnQ/exec';
+// the app's /exec address, set in Project Settings > Script properties (MAIN_URL); not in Git because the repository is public
+const MAIN_URL = PropertiesService.getScriptProperties().getProperty('MAIN_URL');
 const EVERY_MINUTES = 10; // each run takes ~10s; a consumer Google account gets 90 min/day of timer runtime
 const USER = PropertiesService.getUserProperties(); // per person: the connection of one user is invisible to every other user
 
@@ -113,6 +114,7 @@ function flush_() {
 }
 
 function call_(op, data) {
+  if (!MAIN_URL) throw new Error('חסרה הגדרת MAIN_URL ב-Script properties של פרויקט השולח.');
   const r = UrlFetchApp.fetch(MAIN_URL, {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true, followRedirects: true,
     payload: JSON.stringify(Object.assign({ op: op }, data)),

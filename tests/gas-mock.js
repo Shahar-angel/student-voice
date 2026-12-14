@@ -49,7 +49,7 @@
     claude: null, // function(requestBody) -> response JSON; null = respond with a fixed chat answer
     propReads: 0, // how many times the code went to the Properties service (each is a slow call in Google)
     reset: function () {
-      MOCK.props = {}; MOCK.cache = {}; MOCK.outbox = []; MOCK.files = {}; MOCK.folders = {}; MOCK.spreadsheets = {};
+      MOCK.props = { SENDER_URL: 'https://script.google.com/macros/s/SENDER-TEST/exec' }; MOCK.cache = {}; MOCK.outbox = []; MOCK.files = {}; MOCK.folders = {}; MOCK.spreadsheets = {};
       MOCK.fetches = []; MOCK.mailQuota = 100; MOCK.claude = null; MOCK.propReads = 0; MOCK.activeUser = MOCK.owner;
     },
     lastCode: function (email) {
@@ -197,7 +197,7 @@
    * The personal sender (apps-script-sender/Code.gs, loaded by run-tests.ps1 as window.SENDER_SOURCE) running as `email`,
    * with its own Gmail quota, sent mail, user properties and triggers. Its calls to the app go straight to the real doPost.
    */
-  MOCK.makeSender = function (email) {
+  MOCK.makeSender = function (email, scriptProps) {
     var env = { email: email, props: {}, triggers: [], sent: [], quota: 100, down: false, calls: [] };
     var svc = {
       MailApp: {
@@ -221,7 +221,7 @@
             setProperty: function (k, v) { o[k] = String(v); }, deleteProperty: function (k) { delete o[k]; },
           };
         }
-        env.scriptProps = {}; // the sender project's Script properties (shared by every user of the sender)
+        env.scriptProps = scriptProps || { MAIN_URL: MOCK.url }; // the sender project's Script properties (shared by every user of the sender)
         return { getUserProperties: function () { return store(env.props); }, getScriptProperties: function () { return store(env.scriptProps); } };
       })(),
       ScriptApp: {

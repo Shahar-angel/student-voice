@@ -81,6 +81,8 @@ try {
     @('Israeli mobile number', 'a.md', "call $fakePhone", 'מספר טלפון', $fakePhone),
     @('Google Sheets link', 'a.md', "see $fakeSheet", 'קישור לקובץ Google', '1AbCdEf'),
     @('Drive folder link', 'a.md', "see $fakeFolder", 'קישור לקובץ Google', '1AbCdEf'),
+    @('live web app address', 'a.md', ('https://script.google.com/macros/s/AKfycb' + 'Zq9' * 12 + '/exec'), 'כתובת פריסה של Google', ('Zq9' * 12)),
+    @('script project link', 'a.md', ('https://script.google.com/u/1/home/projects/1' + 'Zq9' * 12 + '/edit'), 'כתובת פריסה של Google', ('Zq9' * 12)),
     @('blocked name .csv', 'data.csv', 'a,b', 'שם קובץ חסום', 'data.csv'),
     @('blocked name .env', '.env', 'A=1', 'שם קובץ חסום', '.env'),
     @('blocked name .pem', 'k.pem', 'x', 'שם קובץ חסום', 'k.pem'),

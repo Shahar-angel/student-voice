@@ -1,0 +1,10 @@
+{
+  "scriptProject": "https://script.google.com/home/projects/SCRIPT_ID/edit",
+  "senderProject": "https://script.google.com/home/projects/SENDER_SCRIPT_ID/edit",
+  "appUrl": "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
+  "senderUrl": "https://script.google.com/macros/s/YOUR_SENDER_DEPLOYMENT_ID/exec",
+  "scriptId": "SCRIPT_ID",
+  "deploymentId": "YOUR_DEPLOYMENT_ID",
+  "senderScriptId": "SENDER_SCRIPT_ID",
+  "senderDeploymentId": "YOUR_SENDER_DEPLOYMENT_ID"
+}

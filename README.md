@@ -2,7 +2,13 @@
 
 ![בדיקות](https://github.com/Shahar-angel/student-voice/actions/workflows/tests.yml/badge.svg)
 
-> **In English, in one line:** a student-feedback web app on Google Apps Script. Students chat with an AI assistant (Claude) about any part of their course; the AI turns the chat into clear, categorized requests, and the course staff get a dashboard with AI analysis, priorities and recommendations, and answer every request. 338 automated tests, CI on GitHub Actions, and a privacy guard that blocks personal data from ever reaching Git.
+> **In English, in one line:** a student-feedback web app on Google Apps Script. Students chat with an AI assistant (Claude) about any part of their course; the AI turns the chat into clear, categorized requests, and the course staff get a dashboard with AI analysis, priorities and recommendations, and answer every request. 338 automated tests, CI on GitHub Actions, and a privacy guard that blocks personal data from ever reaching Git. **[Try the live demo](https://shahar-angel.github.io/student-voice/)** (fake data, runs in your browser).
+
+## ▶️ [לחצו כאן לנסות את הדמו](https://shahar-angel.github.io/student-voice/)
+
+הדמו נפתח בדפדפן, בלי הרשמה ובלי התקנה. למעלה יש שלושה כפתורים: **סטודנט/ית**, **הנהלת הקורס** ו**מנהל/ת מערכת**. כל כפתור פותח את המסכים של התפקיד הזה, כבר מחוברים. אפשר לכתוב בצ'אט, לענות לפניות וללחוץ "נתח והפק המלצות".
+
+> **מה ההבדל בין הדמו למערכת האמיתית?** הדמו מריץ את **אותו קוד בדיוק** של המערכת, אבל כל הנתונים מומצאים, תשובות ה-AI קבועות מראש, ושום דבר לא נשמר (רענון הדף מאפס הכל). הוא לא מחובר ל-Google ולא ל-Claude, ולכן לא עולה כלום. המערכת האמיתית רצה ב-Google, ונכנסים אליה רק בהזמנה (ראו [להתחיל להשתמש במערכת](#להתחיל-להשתמש-במערכת)).
 
 ---
 
@@ -88,6 +94,7 @@ flowchart LR
 - **מפתח ה-API של Claude לא נמצא בקוד** אלא בהגדרות המאובטחות של הפרויקט ב-Google.
 - **הגנה מ-XSS ו-Prompt Injection:** טקסט של משתמשים מוצג תמיד כטקסט ולא כקוד, ונשלח ל-Claude בתוך מסגרת מסומנת, כדי שסטודנט לא יוכל "לתת הוראות" לבינה המלאכותית.
 - **הגנה מנוסחאות באקסל:** טקסט שמתחיל ב-`=` מנוטרל לפני הייצוא, כדי שקובץ האקסל לא יריץ נוסחאות זדוניות.
+- **תקרת עלות:** לכל סטודנט עד 30 הודעות בשעה, ולכל המערכת עד 200 קריאות ל-Claude ביום. אחרי התקרה הפניות עדיין נשמרות, אבל העוזר עונה תשובה קבועה בלי לפנות ל-Claude, כך שאי אפשר "לשרוף" את התקציב עם הרבה כתובות מייל.
 - **סורק פרטיות** (`tools/privacy-scan.ps1`) רץ לפני כל שמירה ל-Git ולפני כל העלאה ל-GitHub, וחוסם מפתחות, סיסמאות, כתובות מייל אמיתיות ומספרי טלפון.
 
 ---
@@ -123,6 +130,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\run-tests.ps1
 
 ---
 
+## להתחיל להשתמש במערכת
+
+הדמו נועד להתרשמות. מי שרוצה להשתמש במערכת עם קורס אמיתי:
+
+1. **מוסד או מרצה שרוצים להשתמש במערכת שלי:** פונים אליי (בלינקדאין או ב-Issues כאן ב-GitHub). אני פותח קורס, מוסיף את אנשי ההנהלה, ושולח שלושה קישורים קבועים: לסטודנטים, להנהלת הקורס ולמנהל. כל אחד נכנס עם המייל שלו וקוד חד-פעמי.
+2. **מי שרוצה להקים עותק משלו:** מעתיקים את הקוד לחשבון Google משלכם ומכניסים מפתח Claude משלכם, כך שהעלויות על החשבון שלכם. ההוראות המלאות: [התקנה ופריסה](docs/01-התקנה-ופריסה.md).
+
 ## מבנה התיקיות
 
 | | |
@@ -130,6 +144,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\run-tests.ps1
 | `apps-script/` | **הקוד של המערכת**, בדיוק כמו שהוא ב-Google. `Code.gs` הוא השרת (כ-2,000 שורות), `Index.html` הוא כל הממשק |
 | `apps-script-sender/` | שולח המיילים האישי: פרויקט Google נפרד, שרץ בחשבון של איש ההנהלה |
 | `tests/` | הבדיקות וה"גוגל המדומה" |
+| `demo/` | הדמו שעולה ל-GitHub Pages: אותו קוד, עם הגוגל המדומה ונתונים מומצאים. נבנה אוטומטית (`.github/workflows/demo.yml`) |
 | `tools/` | סקריפטים: פריסה ל-Google, סורק פרטיות, גיבוי ושחזור, בניית דפים |
 | `docs/` | מדריכים מפורטים (ראו למטה) |
 | `config/` | כתובות הפריסה ב-Google ורשימת הדומיינים המותרים לסורק |

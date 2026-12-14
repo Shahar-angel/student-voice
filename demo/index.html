@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קול הסטודנטים · דמו</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
+  body { display: flex; flex-direction: column; background: #f2f3f7; }
+  #bar { background: #111827; color: #fff; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  #bar b { font-size: 15px; }
+  #bar .note { font-size: 13px; color: #cbd5e1; }
+  #bar .roles { display: flex; gap: 6px; flex-wrap: wrap; margin-inline-start: auto; }
+  #bar button { font: inherit; font-size: 14px; border: 1px solid #475569; background: #1f2937; color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  #bar button[aria-pressed="true"] { background: #fbbf24; color: #111827; border-color: #fbbf24; font-weight: 700; }
+  #bar button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+  #bar a { color: #93c5fd; font-size: 13px; }
+  #code { display: none; background: #fef3c7; color: #78350f; padding: 6px 14px; font-size: 14px; }
+  iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <b>🎓 קול הסטודנטים · דמו</b>
+  <span class="note">נתונים מומצאים ותשובות AI קבועות מראש. לא מחובר למערכת האמיתית, ושום דבר לא נשמר.</span>
+  <div class="roles" role="group" aria-label="בחירת תפקיד">
+    <button data-role="student">סטודנט/ית</button>
+    <button data-role="staff">הנהלת הקורס</button>
+    <button data-role="admin">מנהל/ת מערכת</button>
+    <button id="reset" title="מחזיר את נתוני הדמו להתחלה">איפוס</button>
+  </div>
+  <a href="https://github.com/Shahar-angel/student-voice">הקוד ב-GitHub</a>
+</div>
+<div id="code" role="status"></div>
+<iframe id="app" title="קול הסטודנטים"></iframe>
+
+<!-- Built by demo/build.js: the in-memory Google stand-ins from the tests, then the real Code.gs and Index.html. -->
+<script src="gas-mock.js"></script>
+<script src="code.js"></script>
+<script src="index-html.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = MOCK.call;
+  var ADMIN = 'admin@example.com', STAFF = 'yossi@example.com', STUDENT = 'noa@example.com';
+  var people = {}; // email -> token
+  var course;
+
+  // ---------- canned AI: the chat and the analysis, without calling Claude ----------
+  var replies = [
+    'תודה שסיפרת. כדי שההנהלה תבין: מתי זה קרה לאחרונה, ומה היה עוזר לך?',
+    'הבנתי, רשמתי. יש עוד משהו בקורס שכדאי שההנהלה תשמע עליו?',
+    'תודה, זה עוזר. אפשר לספר גם על התרגולים, הכלים או הליווי המנהלתי.',
+  ];
+  var cats = [['הקלט', 'teaching'], ['שיעור', 'teaching'], ['מרצה', 'teaching'], ['תרגול', 'content'], ['חומר', 'content'], ['מטלה', 'content'],
+    ['סביבה', 'tools'], ['זום', 'tools'], ['מחשב', 'tools'], ['מזכירות', 'admin'], ['הארכה', 'admin'], ['תשלום', 'admin'], ['לוח', 'logistics'], ['מייל', 'logistics']];
+  var turn = 0;
+  function lastStudentText(body) {
+    var m = /<student>([\s\S]*)<\/student>\s*$/.exec(body.messages[0].content);
+    return m ? m[1].trim() : '';
+  }
+  function cannedClaude(body) {
+    var prompt = body.messages[0].content;
+    if (prompt.indexOf('קבץ את הפניות') >= 0) {
+      var n = (prompt.match(/\[#\d+/g) || []).length;
+      var nums = function (a, b) { var out = []; for (var i = a; i <= Math.min(b, n); i++) out.push(i); return out.length ? out : [1]; };
+      return MOCK.claudeText(JSON.stringify({
+        summary: 'רוב הפניות עוסקות בזמינות חומרי הלימוד ובתרגול מעשי. על ההוראה עצמה יש בעיקר משוב חיובי.',
+        themes: [
+          { title: 'ההקלטות עולות באיחור', category: 'teaching', owner: 'tech', students: 2, items: nums(1, 2), severity: 'high', quotes: ['קשה לחזור על החומר'], recommendation: 'להעלות כל הקלטה עד 24 שעות אחרי השיעור, ולפרסם מתי היא עולה.' },
+          { title: 'חסר תרגול מעשי', category: 'content', owner: 'lecturer', students: 1, items: nums(3, 3), severity: 'medium', quotes: ['אין מספיק תרגול'], recommendation: 'להוסיף תרגיל קצר של 15 דקות בסוף כל שיעור.' },
+          { title: 'סביבת העבודה נתקעת', category: 'tools', owner: 'tech', students: 1, items: nums(4, 4), severity: 'medium', quotes: ['נתקעת כל פעם'], recommendation: 'לבדוק את משאבי הסביבה ולפרסם מדריך קצר לפתרון תקלות.' },
+          { title: 'אין מענה מהמזכירות', category: 'admin', owner: 'admin', students: 1, items: nums(5, n), severity: 'low', quotes: ['לא קיבלתי תשובה'], recommendation: 'לקבוע זמן מענה של עד יומיים לפניות במייל.' },
+        ],
+        quickWins: ['לפרסם בכל שבוע מתי ההקלטה עולה', 'לשתף מדריך לפתרון תקלות בסביבת העבודה'],
+        strengths: ['הסטודנטים מרוצים מהמרצה ומהקצב'],
+      }));
+    }
+    var text = lastStudentText(body), cat = 'general';
+    cats.some(function (c) { if (text.indexOf(c[0]) >= 0) { cat = c[1]; return true; } return false; });
+    return MOCK.claudeText(JSON.stringify({ reply: replies[turn++ % replies.length], sameClaim: true, summary: text.slice(0, 80), category: cat }));
+  }
+
+  // ---------- demo data ----------
+  function signIn(email, courseId, name) {
+    C('requestCode', email, courseId || null);
+    var t = C('verifyCode', email, MOCK.lastCode(email)).token;
+    if (name) C('setMyName', t, name);
+    people[email] = t;
+    return t;
+  }
+  function seed() {
+    MOCK.owner = ADMIN; MOCK.url = 'https://demo.example/exec';
+    MOCK.reset(); MOCK.claude = cannedClaude; C('setup'); MOCK.props.ANTHROPIC_API_KEY = 'demo-key-not-real';
+    var admin = signIn(ADMIN, null, 'שחר');
+    course = C('createCourse', admin, { name: 'פיתוח עם AI', org: 'מכללה לדוגמה', start: '2026-10-20' });
+    C('addStaff', admin, course.id, STAFF, false);
+    var staff = signIn(STAFF, course.id, 'יוסי');
+    [['noa@example.com', 'נועה', 'ההקלטות של השיעורים עולות רק אחרי כמה ימים, קשה לחזור על החומר'],
+     ['dan@example.com', 'דן', 'גם אצלי ההקלטה של השיעור האחרון עוד לא עלתה'],
+     ['maya@example.com', 'מאיה', 'אין מספיק תרגול מעשי בין השיעורים'],
+     ['dan@example.com', 'דן', 'הסביבה של הקורס נתקעת כל פעם שמריצים את המחברת'],
+     ['omer@example.com', 'עומר', 'לא קיבלתי תשובה מהמזכירות על הארכה להגשה'],
+    ].forEach(function (m) {
+      var t = people[m[0]] || signIn(m[0], course.id, m[1]);
+      C('sendMessage', t, course.id, { itemId: null, text: m[2], anonymous: false });
+    });
+    // one request already answered, so the student sees a status and a reply
+    var first = C('board', staff, course.id).items.filter(function (i) { return i.who && i.who.email === STUDENT; })[0];
+    C('reply', staff, first.id, 'תודה נועה! מהשבוע ההקלטות יעלו עד יום אחרי השיעור.', 'done', false);
+    turn = 0; // the visitor's first chat message gets the first canned reply
+    MOCK.outbox = [];
+  }
+
+  // ---------- open the real Index.html as a role, already signed in ----------
+  var frame = document.getElementById('app'), codeBar = document.getElementById('code');
+  window.makeGoogle = function (win, params) {
+    function runner(ok, fail) {
+      return new Proxy({}, { get: function (_, prop) {
+        if (prop === 'withSuccessHandler') return function (h) { return runner(h, fail); };
+        if (prop === 'withFailureHandler') return function (h) { return runner(ok, h); };
+        return function () {
+          var args = [].slice.call(arguments);
+          setTimeout(function () {
+            var res;
+            try { res = C.apply(null, [prop].concat(args)); } catch (e) { if (fail) fail(new win.Error(e.message)); return; }
+            showCode();
+            if (ok) ok(res);
+          }, 120); // a short delay, like a real server
+        };
+      } });
+    }
+    return { script: { url: { getLocation: function (cb) { setTimeout(function () { cb({ parameter: params }); }, 0); } }, run: runner(null, null) } };
+  };
+  // In the demo the sign-in code "email" is shown on the page instead of being sent.
+  function showCode() {
+    var m = MOCK.outbox[MOCK.outbox.length - 1], hit = m && /(\d{6})/.exec(m.subject);
+    codeBar.style.display = hit ? 'block' : 'none';
+    if (hit) codeBar.textContent = 'בדמו לא נשלחים מיילים. קוד הכניסה ל-' + m.to + ' הוא: ' + hit[1];
+  }
+  var roles = {
+    student: { email: STUDENT, params: { course: '', view: 'student' } },
+    staff: { email: STAFF, params: { course: '', view: 'staff' } },
+    admin: { email: ADMIN, params: {} },
+  };
+  function open(role) {
+    var r = roles[role], today = new Date().toISOString().slice(0, 10);
+    var params = Object.assign({}, r.params); if ('course' in params) params.course = course.id;
+    try {
+      localStorage.clear();
+      localStorage.setItem('sv-token', people[r.email]); localStorage.setItem('sv-email', r.email);
+      localStorage.setItem('sv-connect-later', today + '|' + r.email); // skip the "connect your Gmail" step
+    } catch (e) {}
+    MOCK.outbox = []; showCode();
+    window.__params = params;
+    frame.srcdoc = INDEX_HTML.replace('<body>', '<body><script>window.google = parent.makeGoogle(window, parent.__params);<\/script>');
+    [].forEach.call(document.querySelectorAll('[data-role]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.role === role)); });
+    history.replaceState(null, '', '#' + role);
+  }
+
+  document.querySelectorAll('[data-role]').forEach(function (b) { b.addEventListener('click', function () { open(b.dataset.role); }); });
+  document.getElementById('reset').addEventListener('click', function () { seed(); open((location.hash || '#student').slice(1)); });
+  seed();
+  open(roles[location.hash.slice(1)] ? location.hash.slice(1) : 'student');
+})();
+</script>
+</body>
+</html>

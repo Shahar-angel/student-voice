@@ -2,7 +2,7 @@
 
 ![בדיקות](https://github.com/Shahar-angel/student-voice/actions/workflows/tests.yml/badge.svg)
 
-> **In English, in one line:** a student-feedback web app on Google Apps Script. Students chat with an AI assistant (Claude) about any part of their course; the AI turns the chat into clear, categorized requests, and the course staff get a dashboard with AI analysis, priorities and recommendations, and answer every request. 338 automated tests, CI on GitHub Actions, and a privacy guard that blocks personal data from ever reaching Git. **[Try the live demo](https://shahar-angel.github.io/student-voice/)** (fake data, runs in your browser).
+> **In English, in one line:** a student-feedback web app on Google Apps Script. Students chat with an AI assistant (Claude) about any part of their course; the AI turns the chat into clear, categorized requests, and the course staff get a dashboard with AI analysis, priorities and recommendations, and answer every request. 339 automated tests, CI on GitHub Actions, and a privacy guard that blocks personal data from ever reaching Git. **[Try the live demo](https://shahar-angel.github.io/student-voice/)** (fake data, runs in your browser).
 
 ## ▶️ [לחצו כאן לנסות את הדמו](https://shahar-angel.github.io/student-voice/)
 
@@ -101,7 +101,7 @@ flowchart LR
 
 ## בדיקות
 
-**338 בדיקות אוטומטיות**, שרצות על הקוד האמיתי (בלי חשבון Google) בעזרת "גוגל מדומה" (`tests/gas-mock.js`) שמחקה את שירותי Google בדפדפן:
+**339 בדיקות אוטומטיות**, שרצות על הקוד האמיתי (בלי חשבון Google) בעזרת "גוגל מדומה" (`tests/gas-mock.js`) שמחקה את שירותי Google בדפדפן:
 
 | סוג | מה נבדק | דוגמה |
 |---|---|---|

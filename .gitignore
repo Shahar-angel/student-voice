@@ -1,0 +1,17 @@
+# Local zip snapshots made by the hook (tools/backup.ps1); Git history replaces them in the repository
+backups/
+# Temporary files of a test run
+tests/.generated/
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# clasp project file and credentials (defense in depth; credentials live in the user profile)
+.clasp.json
+.clasprc.json
+
+# Personal strings the privacy scan must never let into Git (created by hand, one literal per line)
+config/private-strings.local.txt
+
+# Local secrets, never in Git (the Claude key lives only in the Apps Script property ANTHROPIC_API_KEY)
+.env
+.env.*

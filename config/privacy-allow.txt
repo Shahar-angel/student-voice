@@ -1,0 +1,16 @@
+# Allowed e-mail domains or whole addresses for tools/privacy-scan.ps1 (one per line, lower case). Fake or public values only; never a real person's address.
+test.local
+example.com
+example.org
+users.noreply.github.com
+anthropic.com
+student1@gmail.com
+student2@gmail.com
+someone.else@gmail.com
+intruder@gmail.com
+x.com
+y.co
+b.co
+b.com
+c.com
+d.com

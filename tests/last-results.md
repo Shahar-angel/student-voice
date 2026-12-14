@@ -1,0 +1,357 @@
+# תוצאות הבדיקות האחרונות
+
+הורץ: 2026-11-01 10:29  ·  עברו: 338  ·  נכשלו: 0
+
+## רגרסיה (39/39)
+- ✅ setup יוצר גיליונות, מנהל ומפתח סודי, וריצה חוזרת לא שוברת
+- ✅ כניסה עם קוד במייל ו-boot מזהה מנהל
+- ✅ יציאה מבטלת את הסשן
+- ✅ שם המשתמש נשמר לפי המייל ונשאר בכל כניסה, גם אחרי יציאה ומכשיר חדש
+- ✅ שם: ולידציה, ושם מפנייה קודמת בשם משמש כברירת מחדל
+- ✅ פנייה בשמי בלי שם מפורש משתמשת בשם מהפרופיל
+- ✅ גיליון Users נוצר מעצמו במערכת שהותקנה לפני הגרסה הזו
+- ✅ פרטי קורס לפני כניסה: בלי טוקן, רק שם, מוסד ותאריך
+- ✅ boot מזהה לכל משתמש את הקורסים שלו כסטודנט וכהנהלה
+- ✅ מנהל ואנשי הנהלה יוצרים קורסים, סטודנט לא, ונתוני הקורס נשמרים
+- ✅ גיליון Users מגרסה ישנה (עמודות וואטסאפ): ההרשאה לפתוח קורסים והחתימה נשמרות ונקראות (התקלה מ-27.10.2026)
+- ✅ boot: סטודנט, איש הנהלה ומנהל מקבלים את התפקיד הנכון
+- ✅ הודעה ראשונה פותחת פנייה עם סיכום ותחום מ-Claude
+- ✅ הבהרה מצטרפת לאותה פנייה, נושא חדש פותח פנייה נפרדת
+- ✅ הוספה לפנייה שטופלה פותחת אותה מחדש
+- ✅ עריכה ומחיקה של פנייה על ידי הסטודנט
+- ✅ מענה מההנהלה מגיע לסטודנט עם סטטוס והתראה במייל
+- ✅ קבצים נשמרים ונפתחים לבעלים ולהנהלה
+- ✅ עילום שם: ההנהלה לא רואה מי כתב, אבל רואה את מי שכתב בשמו
+- ✅ ניתוח: נושאים, הפניות שייכות לנושא, ערכים לא תקינים מתוקנים
+- ✅ מענה לנושא נשלח לכל הפניות בנושא ומוצג לסטודנטים
+- ✅ שמירת עותק ואיפוס: הניתוח מתאפס, הפניות נשמרות בעותק
+- ✅ שיתוף: מנהל מוסיף ומסיר אנשי הנהלה, הזמנה נשלחת במייל
+- ✅ הגבלה לרשימת משתתפים
+- ✅ קישורי השיתוף לא משתמשים בפרמטרים ש-Google שומרת לעצמה (c, sid)
+- ✅ boot: רשימת הקורסים לבורר מסמנת לאן מותר להיכנס כסטודנט
+- ✅ מחיקת קורס: רק המנהל, עם שם הקורס, עם גיבוי, בלי לגעת בקורסים אחרים
+- ✅ עדכון פרטי קורס וסקירת מנהל
+- ✅ בלי מפתח Claude: הצ'אט עובד עם תשובה קבועה, הניתוח מחזיר הודעה ברורה
+- ✅ מחיקת קורס ואיפוס מלא מוחקים גם את שולחן הקורס
+- ✅ רשימת משתמשים לקורס: הנהלה (איך הגיעו), סטודנטים, והיסטוריית בקשות
+- ✅ כניסה כסטודנט נרשמת פעם ביום ולא בכל טעינה
+- ✅ בקשת הרשאה שולחת אישור קבלה למבקש ועדכון למנהל
+- ✅ גיליון משתמשים ישן (עם עמודות הוואטסאפ שהוסרו) ממשיך לעבוד בלי לאבד נתונים
+- ✅ וואטסאפ הוסר: אין פונקציות וואטסאפ, וכל העדכונים במייל גם למי שבחר בעבר וואטסאפ
+- ✅ מהירות: הגדרות המערכת נקראות פעם אחת בכל פעולה, גם בלוח עם הרבה פניות
+- ✅ בלי שולח אישי: מנהל המערכת שולח מחשבון המערכת, ואיש הנהלה בלי חיבור לא שולח שום מייל מחשבון המערכת
+- ✅ כל מייל של קורס מופיע אצל הנמען בשם "קול הסטודנטים - <שם הקורס>"
+- ✅ כניסה נשמרת במכשיר, ויציאה מחזירה למסך הכניסה
+
+## E2E (43/43)
+- ✅ הרשאה לפתוח קורסים: בקשה גם כשאין אף קורס, אישור המנהל, ופתיחת קורס
+- ✅ קישורים קבועים: אותם קישורים לפני ואחרי מחיקה ויצירה של קורסים, וקישור לקורס שנמחק לא חוסם כניסה
+- ✅ פנייה חדשה של סטודנט: התראה לכל איש הנהלה מהמייל שלו אליו, אף פעם לא מחשבון המערכת, ובלי לחשוף סטודנט אנונימי
+- ✅ הערות וקבצים אישיים: נשמרים לכל איש הנהלה בנפרד, ואחרים לא רואים אותם
+- ✅ זום, הקלטות ולוח זמנים: משותפים לאנשי ההנהלה של הקורס
+- ✅ מיילים לסטודנטים: לכל סטודנטי הקורס או לרשימה, עותק נפרד לכל אחד, ותשובות לשולח
+- ✅ איפוס משתמשים: כולם מנותקים, ההרשאות נמחקות, הקורסים והפניות נשארים, והמנהל נכנס מחדש
+- ✅ איפוס מלא: גם הפניות, המענים, הניתוח והקבצים נמחקים, הקורס נשאר ואפשר להתחיל מחדש
+- ✅ שולח אישי: חיבור חד-פעמי, טיימר כל 10 דקות, ומייל לסטודנטים יוצא מה-Gmail של איש ההנהלה ולא מחשבון המערכת
+- ✅ שולח אישי: מענה לפנייה בשם והזמנות יוצאים מהמייל של איש ההנהלה; מענה לפנייה אנונימית תמיד מחשבון המערכת
+- ✅ שולח אישי: בדיקה מהעורכים (testPersonalSender ו-connectFromEditor), רק לבעל המערכת
+- ✅ חתימה קבועה: נשמרת לפי המייל ומצורפת למייל לסטודנטים, להזמנות ולעדכון על מענה
+- ✅ מה שההנהלה משתפת מגיע ללשוניות הסטודנטים: הודעות, זום, הקלטות, מועדים ו-PDF
+- ✅ מה חדש: לסטודנט מענים, הודעות, זום ולוח זמנים; להנהלה פניות חדשות. נעלם אחרי צפייה וחוזר על חדש
+- ✅ הערה פנימית וסימון למעקב: רק להנהלה, והסטודנט לא רואה אותם
+- ✅ שליחת כל ההקלטות ושליחת לוח הזמנים והסילבוס במייל
+- ✅ שליחת קישורי הזום ופרטי הקלטה במייל: לכל הסטודנטים או למיילים מסוימים
+- ✅ מנהל: כניסה, יצירת קורס, שיתוף והוספת איש הנהלה
+- ✅ מנהל: מחיקת קורס מהממשק דורשת הקלדת השם
+- ✅ סטודנט: שליחה, הבהרה באותה פנייה, נושא חדש, קובץ, עריכה ומחיקה
+- ✅ איש הנהלה עונה, הסטודנט רואה סטטוס ומענה
+- ✅ ניתוח, מענה לנושא, עדכון לכל הסטודנטים והורדה לאקסל
+- ✅ איפוס הלוח מהממשק
+- ✅ הכוונה לפני כניסה: כל קישור מסביר לאיזה אזור נכנסים ומציג את שם הקורס
+- ✅ כניסה ראשונה שואלת שם, ברכה אישית, והשם נשמר לכניסה הבאה גם ממכשיר אחר
+- ✅ כל תפקיד מקבל ברכה ושיוך: הנהלת קורס, מנהל, וסטודנט שנכנס מהכתובת הראשית
+- ✅ בקשת הרשאה להנהלה: מי שלא אושר מבקש, המנהל מאשר, ורק אז הלוח נפתח
+- ✅ מנהל: לשונית "משתמשים והרשאות" בלוח הקורס – אישור, הסרת גישה, סטודנטים והיסטוריה
+- ✅ בלי וואטסאפ: מסך הכניסה רק במייל, והפרופיל מציג שם בלבד ונפתח בלי לחכות לשרת
+- ✅ קישור הנהלה קבוע: קורס אחד נפתח ישר, כמה קורסים מוצגים לבחירה, ואפשר להחליף קורס
+- ✅ איש הנהלה פותח קורס חדש בעצמו, עובר בין הקורסים, ולכל קורס הלשוניות שלו
+- ✅ חתימה, שליחת קישורי הזום ושליחת הקלטה במייל מתוך הלשוניות
+- ✅ סטודנט רואה בלשוניות את ההודעות, הזום, ההקלטות, המועדים והסילבוס שההנהלה שיתפה
+- ✅ מסכי כניסה שונים לכל אזור, עם הסבר בולט על חשבון Google
+- ✅ איש הנהלה מתבקש לחבר את המייל כבר בכניסה, ומשם נכנס ללוח
+- ✅ בלי שום קורס במערכת: איש הנהלה מבקש הרשאה לפתוח קורסים, המנהל מאשר, והוא פותח קורס
+- ✅ כניסה עם חדשות: סטודנט רואה באנר בולט, מספרים על הלשוניות ובכותרת, והם נעלמים אחרי צפייה
+- ✅ פניות אצל ההנהלה: באנר על פניות חדשות, קיבוץ לפי סטודנט, ריכוז לטיפול, הערה פנימית וסימון למעקב
+- ✅ קישור הנהלה קבוע בלי הרשאה: בוחרים קורס, שולחים בקשה, והמנהל רואה אותה
+- ✅ קישור סטודנטים קבוע: קורס אחד נפתח ישר, כמה קורסים לבחירה, וקורס סגור לא מוצג למי שלא ברשימה
+- ✅ מחיקת קורס ויצירת חדש: קישור ישן לקורס שנמחק מוביל לקורס החדש ולא לשגיאה
+- ✅ מענה לפנייה: ברירת המחדל "טופל", הסטטוס מתעדכן אצל המנהל, ובמסננים אין מספרים
+- ✅ שולחן הקורס בממשק: הערות, זום, הקלטה עם קישור לחיץ, סדרת מועדים ומייל לסטודנטים
+
+## מקרי קצה (27/27)
+- ✅ הרשאה לפתוח קורסים: דחייה, עד 3 בקשות, ואיפוס מבטל את ההרשאה
+- ✅ איש הנהלה יכול ליצור עד 20 קורסים, ושם קורס עובר ניקוי
+- ✅ הודעה ריקה או רווחים בלבד נדחית
+- ✅ הודעה ארוכה מאוד נחתכת ל-3000 תווים
+- ✅ מייל לא תקין נדחה
+- ✅ קוד שגוי, 5 ניסיונות שגויים וקוד שפג תוקפו
+- ✅ הגבלה של 20 קודים לשעה למייל ומכסת מיילים
+- ✅ פנייה כשאיש ההנהלה לא חיבר את המייל, או בקורס בלי הנהלה: נשמרת ומופיעה בלוח, בלי מייל מחשבון המערכת
+- ✅ שולחן הקורס: קלט ריק, ארוך ולא תקין
+- ✅ מיילים לסטודנטים: בלי נושא, בלי תוכן, בלי נמענים, ומעבר למכסה היומית של חשבון המערכת
+- ✅ קורס לא קיים או מזהה לא תקין
+- ✅ אחרי 40 הודעות בפנייה נפתחת פנייה חדשה
+- ✅ קבצים: יותר מ-3, גדול מ-5MB, סוג לא נתמך, ריק, פגום
+- ✅ סטטוס לא תקין נדחה
+- ✅ תשובות לא תקינות מ-Claude לא שוברות את הצ'אט
+- ✅ הגבלה של 30 הודעות לשעה לסטודנט
+- ✅ קישור הנהלה מאפשר כניסה גם למי שלא ברשימת המשתתפים, וקישור סטודנט לא
+- ✅ שולח אישי: מכסה יומית של איש ההנהלה נגמרת באמצע, והשאר יוצא למחרת
+- ✅ שולח אישי: מערכת לא זמינה, שולח שהפסיק לדווח, ניתוק, ואיפוס מערכת
+- ✅ חתימה: ארוכה מדי, רק להנהלה, תווי בקרה מוסרים
+- ✅ Index.html שנפתח ישירות מהתיקייה (בלי Google) מציג הסבר ולא נתקע
+- ✅ מסך כניסה: מייל לא תקין וקוד שגוי מציגים שגיאה
+- ✅ בלי מפתח Claude הצ'אט עונה בתשובה קבועה
+- ✅ סטודנט מחוץ לרשימת המשתתפים רואה הודעה ולא צ'אט
+- ✅ שליחת הודעה ריקה לא אפשרית
+- ✅ מסך הקוד מציג בבירור לאיזו כתובת נשלח הקוד, ו"תיקון כתובת המייל" מחזיר עם הכתובת לתיקון
+- ✅ טיוטת הערות או מייל של קורס אחד לא עוברת לקורס אחר
+
+## אבטחה (25/25)
+- ✅ מייל ההתראה להנהלה לא מריץ HTML מהסיכום
+- ✅ שולחן הקורס: רק הנהלת הקורס, קישורים רק http(s), ובלי הזרקת נוסחאות
+- ✅ סטודנט לא יכול להפעיל אף פעולה של הנהלה
+- ✅ רק מנהל המערכת מנהל: מי שיש לו את הקישור ונכנס עם מייל אחר לא מקבל שום גישת ניהול
+- ✅ בקשת הרשאה להנהלה: רק המנהל מאשר, בלי אישור אין גישה, אחרי אישור יש
+- ✅ הסרת גישה: רק המנהל, הגישה נעלמת מיד, הבקשה מסומנת והאדם מקבל הודעה
+- ✅ פונקציות העורך (איפוס, setup, בדיקת Claude) חסומות למבקרים באתר
+- ✅ בקשה שנדחתה לא נותנת גישה, ואפשר לבקש שוב
+- ✅ איש הנהלה לא יכול לנהל אנשי הנהלה או לראות קורס אחר
+- ✅ סטודנט לא יכול לגעת בפנייה או בקובץ של סטודנט אחר
+- ✅ טוקן לא תקין, ריק או מזויף נדחה
+- ✅ הקוד והטוקן לא נשמרים בגלוי והקוד לא חוזר בתשובה
+- ✅ מפתח ה-API לא נחשף ללקוח ונשלח רק בכותרת ל-Anthropic
+- ✅ הזרקת נוסחאות לגיליון: טקסט שמתחיל ב-= נשמר כטקסט
+- ✅ הזרקת פרומפט: טקסט הסטודנט עטוף בתגיות ולא יכול לסגור אותן
+- ✅ מיילים אנונימיים לא דולפים להנהלה
+- ✅ הזרקת כותרות מייל ו-HTML במיילים
+- ✅ שולח אישי: הכרטיס עובד פעם אחת, רק לאותו חשבון Google, רק להנהלה, ושולח רואה רק את המיילים שלו
+- ✅ שולח אישי: השולח שולח רק הודעות תקינות, ולא נכנס לו HTML מהדף
+- ✅ מה חדש: סטודנט לא מסמן בשם ההנהלה, ושדות לא מוכרים נדחים בשקט
+- ✅ לשוניות הסטודנטים: רק משתתפי הקורס, ורק מהקורס עצמו
+- ✅ שליחת זום והקלטות: רק הנהלת הקורס, רק תוכן שמור, והקלטה רק מהקורס עצמו
+- ✅ מי שפותח את קישור ההנהלה בלי אישור לא נכנס ללוח וגם לא מועבר אוטומטית
+- ✅ XSS: HTML בהודעה מוצג כטקסט אצל הסטודנט ואצל ההנהלה
+- ✅ סטודנט שמנסה לפתוח את לוח ההנהלה לא רואה שום חלק מהלוח
+
+## סריקה סטטית (10/10)
+- ✅ apps-script/Code.gs - no API key in the code
+- ✅ apps-script/Code.gs - no eval or new Function
+- ✅ apps-script/Index.html - no API key in the code
+- ✅ apps-script/Index.html - no eval or new Function
+- ✅ apps-script-sender/Code.gs - no API key in the code
+- ✅ apps-script-sender/Code.gs - no eval or new Function
+- ✅ apps-script-sender/Code.gs - talks only to the app (one fetch, to MAIN_URL)
+- ✅ apps-script-sender/Code.gs - MAIN_URL is the deployed app (config/deployment.json)
+- ✅ tools/privacy-scan.ps1 -All - no private data in tracked files
+- ✅ Index.html - innerHTML only with fixed markup
+
+## יומן פעולות (27/27)
+- ✅ E2E: committed locally, NOT pushed
+- ✅ E2E: working tree clean after the run
+- ✅ E2E: task end blocks once, naming the branch and the commit count
+- ✅ E2E: second run with stop_hook_active is silent
+- ✅ E2E: entry got done_at, branch and files
+- ✅ E2E: index.html shows the title
+- ✅ E2E: commit message has the title and co-author line
+- ✅ No changes: no output
+- ✅ No changes: nothing committed
+- ✅ main: only the log is in the commit
+- ✅ main: code change is still uncommitted
+- ✅ main: warning about code on main
+- ✅ Secret: nothing committed
+- ✅ Secret: warning names the rule and the file, not the secret
+- ✅ Secret: nothing left staged
+- ✅ Secret: nothing pushed
+- ✅ XSS: no raw script or img tag in index.html
+- ✅ XSS: escaped text is present
+- ✅ Bad JSON: index still built with the corrupt-entry notes
+- ✅ Bad JSON: the hook still committed
+- ✅ Long field: truncated to 4000 characters
+- ✅ Reminder: no task end means a reminder, not a block
+- ✅ Reminder: nothing pushed
+- ✅ Reminder: a clean-tree run repeats the reminder
+- ✅ Task end after an earlier commit counts both commits
+- ✅ Pushed (by Claude, after approval): hook is silent again
+- ✅ stop_hook_active: no-op
+
+## סנכרון Google (50/50)
+- ✅ Not on main: refused with exit 1 and a Hebrew message
+- ✅ Not on main: nothing contacted Google
+- ✅ Dirty tree: refused
+- ✅ Dirty tree: nothing pushed
+- ✅ Untracked file counts as dirty
+- ✅ Local main ahead of origin: refused
+- ✅ Local main ahead of origin: nothing pushed
+- ✅ Fetch fails: stops and says so
+- ✅ Failing tests: refused, nothing pushed
+- ✅ Passing tests: deploy goes ahead
+- ✅ Drift: refused with a Hebrew message
+- ✅ Drift: nothing pushed to either project
+- ✅ Drift: folder with a diff was created
+- ✅ Drift: pulled copy saved beside the diff
+- ✅ Drift: backups/ is ignored, tree stays clean
+- ✅ Drift against main@<hash>: refused
+- ✅ main@<hash> matches Google: deploys the new commit
+- ✅ Legacy description + same content: "ללא שינוי", exit 0
+- ✅ Legacy description + same content: no push, no version
+- ✅ Changed Code.gs: exit 0 and a Hebrew summary
+- ✅ Only the main project was pushed
+- ✅ File arrives as קוד.js with the other files
+- ✅ Hebrew and emoji content is byte-exact in Google
+- ✅ Unchanged files are byte-exact too
+- ✅ Deployment updated: same id, new version, description main@<hash>
+- ✅ Version created before the deployment update
+- ✅ Sender not touched (no push, deployment unchanged)
+- ✅ No deployment was created or deleted (only update)
+- ✅ Second run: ללא שינוי and no new push
+- ✅ Both changed: both pushed
+- ✅ Both changed: both deployments moved to @21
+- ✅ DryRun: reports what would be deployed
+- ✅ DryRun: nothing pushed
+- ✅ DryRun still runs the drift check
+- ✅ Long subject: deployed
+- ✅ Long subject: description is "main@<hash> " + at most 60 chars
+- ✅ Shell characters never reach the description
+- ✅ clasp not found: refused with a Hebrew message
+- ✅ clasp pull fails: refused, nothing pushed
+- ✅ Script has no ids or tokens hard-coded
+- ✅ config/deployment.json has scriptId, deploymentId, senderScriptId, senderDeploymentId
+- ✅ Deployment ids in the config match the public URLs
+- ✅ Script never creates or deletes a deployment
+- ✅ .gitignore keeps clasp files out of Git
+- ✅ Hook: main with an apps-script change is never deployed by the hook
+- ✅ Hook: the commit stays local (not pushed)
+- ✅ Hook: it reminds that commits are not on GitHub
+- ✅ Hook: apps-script-sender change is not deployed either
+- ✅ Hook: feature branch never deploys and never pushes
+- ✅ Hook source has no push, deploy or DEPLOY_GOOGLE_SCRIPT
+
+## פרטיות והגנת דחיפה (117/117)
+- ✅ Scanner: token ghp is found (rule and file named, value never printed)
+- ✅ Scanner: token ya29 is found (rule and file named, value never printed)
+- ✅ Scanner: token GOCSPX is found (rule and file named, value never printed)
+- ✅ Scanner: token sk-ant (not a test fixture) in code is found (rule and file named, value never printed)
+- ✅ Scanner: refresh_token value is found (rule and file named, value never printed)
+- ✅ Scanner: password assignment is found (rule and file named, value never printed)
+- ✅ Scanner: Hebrew password assignment is found (rule and file named, value never printed)
+- ✅ Scanner: pwd in a URL is found (rule and file named, value never printed)
+- ✅ Scanner: e-mail outside the allowlist is found (rule and file named, value never printed)
+- ✅ Scanner: Israeli mobile number is found (rule and file named, value never printed)
+- ✅ Scanner: Google Sheets link is found (rule and file named, value never printed)
+- ✅ Scanner: Drive folder link is found (rule and file named, value never printed)
+- ✅ Scanner: blocked name .csv is found (rule and file named, value never printed)
+- ✅ Scanner: blocked name .env is found (rule and file named, value never printed)
+- ✅ Scanner: blocked name .pem is found (rule and file named, value never printed)
+- ✅ Scanner: blocked name credentials* is found (rule and file named, value never printed)
+- ✅ Scanner: blocked folder backups/ is found (rule and file named, value never printed)
+- ✅ Scanner: unquoted Hebrew password is found, value not printed
+- ✅ Scanner: unquoted password with = is found, value not printed
+- ✅ Scanner: code and prose around the word password do not hit (no digit, quote, plus or angle bracket)
+- ✅ Scanner: a clean diff passes (allowlisted addresses, app URL, tests/ fixtures)
+- ✅ Scanner: clean range passes
+- ✅ Scanner: empty range passes
+- ✅ Scanner: -All on a clean repo passes
+- ✅ Scanner: no mode is a usage error
+- ✅ Scanner: the allowlist is honored (domain added to config/privacy-allow.txt)
+- ✅ Scanner: a private string is found case-insensitively, never printed
+- ✅ Scanner: a private string in a file name is found
+- ✅ Scanner: a binary file does not crash it
+- ✅ Scanner: a very long clean line passes quickly
+- ✅ Scanner: a token at the end of a very long line is found
+- ✅ Scanner: a Hebrew file name is reported as is
+- ✅ Scanner: a secret added and removed again inside the range is still found
+- ✅ -All finds a problem in a tracked file
+- ✅ Scanner: -All ignores untracked files
+- ✅ Pre-push: a clean commit is pushed
+- ✅ Pre-push: a commit with a token is blocked, rule and file named, value not printed
+- ✅ Pre-push: a token added and removed in a later commit is still blocked
+- ✅ Pre-push: a clean new branch is pushed
+- ✅ Pre-push: a new branch with private data is blocked
+- ✅ Pre-push: deleting a remote branch is allowed
+- ✅ Guard: 'git push' -> ask
+- ✅ Guard: 'git push -u origin feat-x' -> ask
+- ✅ Guard: 'git.exe push origin main' -> ask
+- ✅ Guard: 'git -c a=b push' -> ask
+- ✅ Guard: 'git -C . push origin main' -> ask
+- ✅ Guard: 'ls && git push' -> ask
+- ✅ Guard: 'echo hi; git push origin x' -> ask
+- ✅ Guard: 'git status / git push' -> ask
+- ✅ Guard: 'true || git push' -> ask
+- ✅ Guard: 'git add . | git push' -> ask
+- ✅ Guard: 'GIT_TRACE=1 git push' -> ask
+- ✅ Guard: 'git push --no-verify' -> deny
+- ✅ Guard: 'git push origin main --no-verify' -> deny
+- ✅ Guard: 'git push --force' -> deny
+- ✅ Guard: 'git push -f origin main' -> deny
+- ✅ Guard: 'git push --force-with-lease' -> deny
+- ✅ Guard: 'git push origin +main' -> deny
+- ✅ Guard: 'git push -fu origin x' -> deny
+- ✅ Guard: 'git config core.hooksPath /tmp/x' -> deny
+- ✅ Guard: 'git config --unset core.hooksPath' -> deny
+- ✅ Guard: 'git config core.hooksPath' -> silent
+- ✅ Guard: 'git config --get core.hooksPath' -> silent
+- ✅ Guard: 'git config --local core.hooksPath' -> silent
+- ✅ Guard: 'git config core.hooksPath /x/y' -> deny
+- ✅ Guard: 'git config --unset-all core.hooksPath' -> deny
+- ✅ Guard: 'git -c core.hooksPath=/dev/null push' -> deny
+- ✅ Guard: 'git config core.hooksPath tools/githooks' -> silent
+- ✅ Guard: 'bash -c "git push"' -> ask
+- ✅ Guard: 'sh -c 'git push origin x'' -> ask
+- ✅ Guard: 'powershell -Command "git push"' -> ask
+- ✅ Guard: 'pwsh -NoProfile -c "git push"' -> ask
+- ✅ Guard: 'cmd /c git push' -> ask
+- ✅ Guard: 'bash -c "ls && git push"' -> ask
+- ✅ Guard: 'bash -c "git push --force"' -> deny
+- ✅ Guard: 'sh -c 'git push --no-verify'' -> deny
+- ✅ Guard: 'powershell -Command "git config core.hooksPath /x"' -> deny
+- ✅ Guard: 'bash -c "echo git push"' -> silent
+- ✅ Guard: 'bash -c 'git status'' -> silent
+- ✅ Guard: 'powershell -Command "& tools/deploy-google.ps1"' -> ask
+- ✅ Guard: 'gh repo edit --visibility public' -> deny
+- ✅ Guard: 'gh repo edit x --visibility=public' -> deny
+- ✅ Guard: 'gh repo create x --public' -> deny
+- ✅ Guard: 'gh repo create x --private' -> silent
+- ✅ Guard: 'gh repo edit --visibility private' -> silent
+- ✅ Guard: 'powershell -File tools/deploy-google.ps1' -> ask
+- ✅ Guard: 'powershell -NoProfile -ExecutionPolicy Bypass -File tools/deploy-google.ps1 -SkipTests' -> ask
+- ✅ Guard: 'powershell -File tools/deploy-google.ps1 -DryRun' -> silent
+- ✅ Guard: 'cat tools/deploy-google.ps1' -> silent
+- ✅ Guard: 'git add tools/deploy-google.ps1' -> silent
+- ✅ Guard: 'clasp push' -> ask
+- ✅ Guard: 'npx clasp deploy' -> ask
+- ✅ Guard: 'clasp create-deployment' -> ask
+- ✅ Guard: 'clasp update-deployment x' -> ask
+- ✅ Guard: 'clasp pull' -> silent
+- ✅ Guard: 'git commit -m 'git push later'' -> silent
+- ✅ Guard: 'git commit -m "x; git push"' -> silent
+- ✅ Guard: 'grep "git push" notes.txt' -> silent
+- ✅ Guard: 'echo git push' -> silent
+- ✅ Guard: 'git commit -F - <<'EOF' / git push / EOF' -> silent
+- ✅ Guard: 'cat <<EOF / git push --force / EOF' -> silent
+- ✅ Guard: 'git status' -> silent
+- ✅ Guard: 'git log --oneline' -> silent
+- ✅ Guard: 'git pull' -> silent
+- ✅ Guard: 'git fetch' -> silent
+- ✅ Guard: 'ls -la' -> silent
+- ✅ Guard: '' -> silent
+- ✅ Guard: a clean push asks and says what goes up (branch, commits, files, scan, live site)
+- ✅ Guard: counts the commits and files that would go up
+- ✅ Guard: private data among the commits turns the push into a deny, naming rule and file only
+- ✅ Guard: if it cannot work out what goes up, a push still asks (fails closed)
+- ✅ Guard: malformed JSON is silent
+- ✅ Guard: JSON without a command is silent
+- ✅ Guard: empty input is silent
+- ✅ .gitignore keeps config/private-strings.local.txt out of Git
+- ✅ settings.json registers the guard for Bash and PowerShell
+- ✅ config/privacy-allow.txt holds no real-looking addresses outside the allowed domains

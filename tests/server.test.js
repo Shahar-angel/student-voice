@@ -812,6 +812,24 @@
     send(w.s2, w.course.id, 'another student is not affected');
   });
 
+  test('אבטחה', 'מכסה יומית של 200 קריאות ל-Claude לכל המערכת: אחריה הצ\'אט שומר בלי Claude, ולמחרת מתאפס', function () {
+    var w = world(), today = new Date().toISOString().slice(0, 10);
+    MOCK.props.AI_CALLS = today + ':199';
+    var before = MOCK.fetches.length;
+    send(w.s1, w.course.id, 'the last allowed call');
+    assert.equal(MOCK.fetches.length, before + 1, 'call 200 still goes to Claude');
+    assert.equal(MOCK.props.AI_CALLS, today + ':200');
+    var r = send(w.s2, w.course.id, 'over the cap');
+    assert.equal(MOCK.fetches.length, before + 1, 'no Claude call over the cap');
+    assert.includes(r.reply, 'הפנייה נשמרה');
+    assert.ok(C('myItems', w.s2, w.course.id).items.some(function (i) { return i.messages[0].text === 'over the cap'; }), 'the request is still saved');
+    assert.throws(function () { C('analyze', w.staff, w.course.id); }, /מכסת השימוש היומית/);
+    MOCK.props.AI_CALLS = '2000-01-01:200';
+    send(w.s2, w.course.id, 'a new day');
+    assert.equal(MOCK.fetches.length, before + 2, 'the count starts over on a new day');
+    assert.equal(MOCK.props.AI_CALLS, today + ':1');
+  });
+
   // =====================================================================
   // Security
   // =====================================================================

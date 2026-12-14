@@ -282,6 +282,22 @@ try {
   $cfgReal = [IO.File]::ReadAllText((Join-Path $repo 'config\deployment.example.json'), $utf8) | ConvertFrom-Json
   Check 'config/deployment.example.json has scriptId, deploymentId, senderScriptId, senderDeploymentId' ($cfgReal.scriptId -and $cfgReal.deploymentId -and $cfgReal.senderScriptId -and $cfgReal.senderDeploymentId)
   Check 'Deployment ids in the example config match its URLs' ($cfgReal.appUrl -like "*/$($cfgReal.deploymentId)/exec" -and $cfgReal.senderUrl -like "*/$($cfgReal.senderDeploymentId)/exec")
+  # links page: the wake-up card shows only while the configured deployment is a retired one
+  $lk = Join-Path ([IO.Path]::GetTempPath()) ('sv-links-' + [guid]::NewGuid().ToString('N'))
+  foreach ($d in 'tools', 'apps-script', 'config') { New-Item -ItemType Directory -Force (Join-Path $lk $d) | Out-Null }
+  Copy-Item (Join-Path $repo 'tools\build-links.ps1') (Join-Path $lk 'tools'); Copy-Item (Join-Path $repo 'apps-script\Code.gs') (Join-Path $lk 'apps-script')
+  Write-Text (Join-Path $lk 'README.md') "x`n"
+  $lc = [ordered]@{ appUrl = 'https://x.test/OLD/exec'; scriptProject = 'https://x.test/p'; senderProject = 'https://x.test/s'; deploymentId = 'OLD'; retiredDeploymentIds = @('OLD'); backupCommit = 'abc1234' }
+  Write-Text (Join-Path $lk 'config\deployment.json') ($lc | ConvertTo-Json)
+  $null = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $lk 'tools\build-links.ps1') 2>&1
+  $page = [IO.File]::ReadAllText((Join-Path $lk 'קישורים.html'), $utf8)
+  Check 'Links page: while the app is asleep it shows how to wake it and where the backups are' ($page.Contains('המערכת כבויה כרגע') -and $page.Contains('git show abc1234:config/deployment.json'))
+  $lc.appUrl = 'https://x.test/NEW/exec'; $lc.deploymentId = 'NEW'
+  Write-Text (Join-Path $lk 'config\deployment.json') ($lc | ConvertTo-Json)
+  $null = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $lk 'tools\build-links.ps1') 2>&1
+  $page = [IO.File]::ReadAllText((Join-Path $lk 'קישורים.html'), $utf8)
+  Check 'Links page: after waking (new deploymentId) the card is gone and the links are the new ones' (-not $page.Contains('המערכת כבויה כרגע') -and $page.Contains('https://x.test/NEW/exec') -and -not $page.Contains('/OLD/'))
+  Remove-Item -Recurse -Force $lk -ErrorAction SilentlyContinue
   Check '.gitignore keeps the real config/deployment.json out of Git' ([IO.File]::ReadAllText((Join-Path $repo '.gitignore'), $utf8) -match '(?m)^config/deployment\.json\s*$')
   Check 'Script never creates or deletes a deployment' (-not ($src -match "Invoke-Clasp\s+(create-deployment|deploy|undeploy|delete-deployment)\b"))
   Check '.gitignore keeps clasp files out of Git' ((([IO.File]::ReadAllText((Join-Path $repo '.gitignore'), $utf8)) -match '(?m)^\.clasp\.json\s*$') -and (([IO.File]::ReadAllText((Join-Path $repo '.gitignore'), $utf8)) -match '(?m)^\.clasprc\.json\s*$'))

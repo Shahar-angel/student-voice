@@ -20,6 +20,38 @@ $stamp = Get-Date -Format 'dd.MM.yyyy HH:mm'
 $stu = $app + $s.Groups[1].Value
 $stf = $app + $t.Groups[1].Value
 
+# Asleep: the live deployment was taken down (its id is listed in retiredDeploymentIds of the local config).
+# The wake-up card shows only then; once a new deploymentId is written to the config, the next rebuild drops it.
+$asleep = @($cfg.retiredDeploymentIds) -contains $cfg.deploymentId
+$wake = ''
+if ($asleep) {
+  $parent = Split-Path -Parent $root
+  $backupDir = Join-Path $parent 'גיבוי-הגדרות'
+  $bundle = @(Get-ChildItem -LiteralPath $parent -Filter '*.bundle' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+  $commit = "$($cfg.backupCommit)"
+  $wake = @"
+  <section class="card wake">
+    <h2>😴 המערכת כבויה כרגע</h2>
+    <p>הקישורים בהמשך הדף מובילים לכתובת שכובתה, ולכן לא ייפתחו. <b>הם יתעדכנו כאן אוטומטית ברגע שהמערכת תופעל מחדש</b>, והכרטיס הזה ייעלם. כל הנתונים (קורסים, פניות, משתמשים והגדרות) שמורים ב-Google.</p>
+    <h3>איך מעירים את המערכת</h3>
+    <ol>
+      <li>נכנסים לחשבון המנהל ופותחים את <a href="$(Enc $cfg.scriptProject)" target="_blank" rel="noopener">קוד המערכת ב-Google</a>. <b>פריסה</b> ← <b>פריסה חדשה</b> ← גלגל שיניים ← <b>אפליקציית אינטרנט</b>. הפעלה בתור: <b>אני</b>. למי יש גישה: <b>כולם</b>. לוחצים <b>פריסה</b> ומעתיקים את הכתובת.</li>
+      <li>אותו דבר ב<a href="$(Enc $cfg.senderProject)" target="_blank" rel="noopener">פרויקט שולח המיילים</a>: <b>פריסה חדשה</b> ← <b>אפליקציית אינטרנט</b> (ההגדרות כבר מוכנות) ← מעתיקים את הכתובת.</li>
+      <li>בכל פרויקט: גלגל שיניים (<b>הגדרות הפרויקט</b>) ← <b>מאפייני סקריפט</b>. במערכת מוסיפים <code>SENDER_URL</code> = כתובת השולח. בשולח מוסיפים <code>MAIN_URL</code> = כתובת המערכת.</li>
+      <li>כותבים ל-Claude Code: <b>"להפעיל את המערכת מחדש"</b> ומדביקים את שתי הכתובות. הוא מעדכן את <code>config/deployment.json</code>, מעלה את הקוד העדכני, והדף הזה נבנה מחדש עם הקישורים החדשים.</li>
+      <li>מומלץ לפני ששולחים קישורים: להגביל כל קורס לרשימת משתתפים (לשונית <b>שיתוף</b> ← <b>להגביל לרשימה</b>), ולקבוע תקרת הוצאה ב-console.anthropic.com (Settings ← Limits).</li>
+    </ol>
+    <h3>איפה הגיבויים של הקבצים האלה</h3>
+    <ul>
+      <li><b>עותק מקומי:</b><br><code>$(Enc (Join-Path $backupDir 'deployment.json'))</code><br><code>$(Enc (Join-Path $backupDir 'קישורים.html'))</code></li>
+$(if ($commit) { "      <li><b>ב-Git:</b> בשמירה <code>$(Enc $commit)</code>. שחזור:<br><code>git show $($commit):config/deployment.json &gt; config/deployment.json</code></li>" })
+$(if ($bundle.Count) { "      <li><b>גיבוי ההיסטוריה המלאה:</b><br><code>$(Enc $bundle[0])</code></li>" })
+      <li><b>ב-Google:</b> מזהי הפרויקטים מופיעים ב-script.google.com, ב<b>הגדרות הפרויקט</b> של כל פרויקט.</li>
+    </ul>
+  </section>
+"@
+}
+
 $html = @"
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
@@ -43,12 +75,14 @@ $html = @"
   .link input { grid-column: 1 / -1; direction:ltr; font-family: Consolas, monospace; font-size:.78rem; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); width:100%; }
   .btn { background:var(--accent); color:#fff; text-decoration:none; border-radius:10px; padding:8px 18px; font-weight:700; white-space:nowrap; }
   .note { color:var(--muted); font-size:.92rem; } .note b { color:var(--fg); }
+  .wake { border:2px solid #E0A100; } .wake h3 { margin:6px 0 0; font-size:1.05rem; } .wake ol, .wake ul { margin:0; padding-inline-start:22px; display:flex; flex-direction:column; gap:6px; }
+  .wake p { margin:0; } .wake a { color:var(--accent); } .wake code { direction:ltr; unicode-bidi:isolate; display:inline-block; max-width:100%; vertical-align:bottom; font-family:Consolas, monospace; font-size:.85rem; background:var(--bg); padding:1px 5px; border-radius:5px; word-break:break-all; }
 </style>
 </head>
 <body>
 <header><div><h1>קול הסטודנטים</h1><p>הקישורים למערכת · עודכן $stamp</p></div></header>
 <main>
-  <section class="card">
+$wake  <section class="card">
     <div class="link"><div><b>דף המנהל</b><small>כל הקורסים, יצירה ומחיקה, ניהול אנשי הנהלה. נכנסים בחשבון המנהל</small></div><a class="btn" href="$(Enc $app)" target="_blank" rel="noopener">פתיחה</a><input readonly value="$(Enc $app)" aria-label="קישור למנהל" onclick="this.select()"></div>
     <div class="link"><div><b>קוד המערכת ב-Google (Apps Script)</b><small>העורך שבו נמצאים Code.gs ו-Index, הגדרות הפרויקט (מפתח Claude) והפריסות. בחשבון המנהל</small></div><a class="btn" href="$(Enc $cfg.scriptProject)" target="_blank" rel="noopener">פתיחה</a><input readonly value="$(Enc $cfg.scriptProject)" aria-label="קישור לעורך הקוד" onclick="this.select()"></div>
   </section>
@@ -71,4 +105,4 @@ $t = [IO.File]::ReadAllText($readme, $utf8)
 $block = "<!-- links:start -->`n" + ($md -join "`n") + "`n<!-- links:end -->"
 $new = [regex]::Replace($t, '(?s)<!-- links:start -->.*?<!-- links:end -->', { param($m) $block })
 if ($new -ne $t) { [IO.File]::WriteAllText($readme, $new, $utf8) }
-Write-Output "build-links: קישורים.html עודכן (קישורים קבועים)"
+Write-Output ("build-links: קישורים.html עודכן (קישורים קבועים)" + $(if ($asleep) { ' · המערכת כבויה: נוספו הוראות הפעלה מחדש' } else { '' }))

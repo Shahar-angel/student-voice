@@ -277,10 +277,12 @@ try {
 
   # (l) static checks of the script
   $src = [IO.File]::ReadAllText($deployScript, $utf8)
-  Check 'Script has no ids or tokens hard-coded' (-not ($src -match 'AKfycb[A-Za-z0-9_\-]{20,}' -or $src -match '15RZeUDEYP' -or $src -match '1P9GDTFgV4'))
-  $cfgReal = [IO.File]::ReadAllText((Join-Path $repo 'config\deployment.json'), $utf8) | ConvertFrom-Json
-  Check 'config/deployment.json has scriptId, deploymentId, senderScriptId, senderDeploymentId' ($cfgReal.scriptId -and $cfgReal.deploymentId -and $cfgReal.senderScriptId -and $cfgReal.senderDeploymentId)
-  Check 'Deployment ids in the config match the public URLs' ($cfgReal.appUrl -like "*/$($cfgReal.deploymentId)/exec" -and $cfgReal.senderUrl -like "*/$($cfgReal.senderDeploymentId)/exec")
+  Check 'Script has no ids or tokens hard-coded' (-not ($src -match 'AKfycb[A-Za-z0-9_\-]{20,}'))
+  # the real config is git-ignored (the repository is public); the tracked example shows its shape
+  $cfgReal = [IO.File]::ReadAllText((Join-Path $repo 'config\deployment.example.json'), $utf8) | ConvertFrom-Json
+  Check 'config/deployment.example.json has scriptId, deploymentId, senderScriptId, senderDeploymentId' ($cfgReal.scriptId -and $cfgReal.deploymentId -and $cfgReal.senderScriptId -and $cfgReal.senderDeploymentId)
+  Check 'Deployment ids in the example config match its URLs' ($cfgReal.appUrl -like "*/$($cfgReal.deploymentId)/exec" -and $cfgReal.senderUrl -like "*/$($cfgReal.senderDeploymentId)/exec")
+  Check '.gitignore keeps the real config/deployment.json out of Git' ([IO.File]::ReadAllText((Join-Path $repo '.gitignore'), $utf8) -match '(?m)^config/deployment\.json\s*$')
   Check 'Script never creates or deletes a deployment' (-not ($src -match "Invoke-Clasp\s+(create-deployment|deploy|undeploy|delete-deployment)\b"))
   Check '.gitignore keeps clasp files out of Git' ((([IO.File]::ReadAllText((Join-Path $repo '.gitignore'), $utf8)) -match '(?m)^\.clasp\.json\s*$') -and (([IO.File]::ReadAllText((Join-Path $repo '.gitignore'), $utf8)) -match '(?m)^\.clasprc\.json\s*$'))
 

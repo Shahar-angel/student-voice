@@ -31,8 +31,7 @@ foreach ($f in @((Join-Path $app 'Code.gs'), (Join-Path $app 'Index.html'), (Joi
 }
 # The sender must reach only the app's own address, and never call another service.
 $static += [pscustomobject]@{ name = 'apps-script-sender/Code.gs - talks only to the app (one fetch, to MAIN_URL)'; ok = (([regex]::Matches($sender, 'UrlFetchApp\.fetch\(')).Count -eq 1 -and $sender -match 'UrlFetchApp\.fetch\(MAIN_URL,') }
-$mainUrl = ([IO.File]::ReadAllText((Join-Path $root 'config\deployment.json'), $utf8) | ConvertFrom-Json).appUrl
-$static += [pscustomobject]@{ name = 'apps-script-sender/Code.gs - MAIN_URL is the deployed app (config/deployment.json)'; ok = $sender.Contains("const MAIN_URL = '$mainUrl';") }
+$static += [pscustomobject]@{ name = 'apps-script-sender/Code.gs - MAIN_URL comes from the Script property, never hard-coded'; ok = $sender.Contains("const MAIN_URL = PropertiesService.getScriptProperties().getProperty('MAIN_URL');") }
 # Nothing private may be tracked: the shared scanner over every tracked file (the .Count of its output lines is the number of hits).
 $privacyOut = @(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'tools\privacy-scan.ps1') -Root $root -All 2>&1 | ForEach-Object { "$_" })
 $static += [pscustomobject]@{ name = 'tools/privacy-scan.ps1 -All - no private data in tracked files' + $(if ($LASTEXITCODE -ne 0) { ' (' + ($privacyOut -join '; ') + ')' } else { '' }); ok = ($LASTEXITCODE -eq 0) }

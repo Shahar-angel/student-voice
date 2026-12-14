@@ -1,5 +1,5 @@
 ﻿# Privacy scanner shared by the Stop hook (-Staged), the pre-push gate (-Range) and the test suite (-All).
-# Looks for keys/tokens, passwords, e-mail addresses outside config/privacy-allow.txt, Israeli mobile numbers, Google file links,
+# Looks for keys/tokens, passwords, e-mail addresses outside config/privacy-allow.txt, Israeli mobile numbers, Google file links, Google deployment ids,
 # blocked file names, and the literals listed in the git-ignored config/private-strings.local.txt.
 # Prints one Hebrew line per hit: "<rule> : <file>". It NEVER prints the matched value.
 # Exit 0 = clean, 1 = at least one hit, 2 = bad usage.
@@ -26,6 +26,8 @@ $passwordPattern = '(?i)(password|passwd|passcode|pwd|סיסמה|סיסמא)["''
 $emailPattern = '(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,})'
 $phonePattern = '(?<!\d)05\d-?\d{7}(?!\d)'
 $linkPattern = 'docs\.google\.com/spreadsheets/d/|drive\.google\.com/drive/folders/'
+# a real deployment id or script project link: the repository is public, so live addresses stay in Script properties and the git-ignored config
+$deployPattern = 'AKfycb[A-Za-z0-9_\-]{30,}|script\.google\.com/(u/\d+/)?home/projects/[A-Za-z0-9_\-]{20,}'
 $blockedName = '(?i)(^|/)\.env[^/]*$|\.(pem|key|p12|csv|xlsx|sqlite|zip)$|(^|/)\.clasp\.json$|(^|/)\.clasprc\.json$|(^|/)credentials[^/]*$|^backups/'
 
 $allow = @{}
@@ -64,6 +66,7 @@ function Test-Line([string]$file, [string]$line) {
   }
   if ([regex]::IsMatch($line, $phonePattern)) { Hit 'מספר טלפון' $file }
   if ([regex]::IsMatch($line, $linkPattern)) { Hit 'קישור לקובץ Google' $file }
+  if ([regex]::IsMatch($line, $deployPattern)) { Hit 'כתובת פריסה של Google' $file }
 }
 
 function Scan-Diff($lines) {
